@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>the sieve, by hand · Noah's Webspace</title>
+  <link rel="stylesheet" href="../style.css">
+
+  <!-- THIS POST'S OWN LOOK
+       The shared style.css gives us fonts and colours. Everything below only
+       applies to this page: graph paper, notes in the margin, and a grid. -->
+  <style>
+    body {
+      /* Graph paper, drawn by the browser: one faint line along the bottom
+         and right of every 24px square. */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0V24M0 24H24' stroke='%23a9b8cc' stroke-width='1' fill='none' opacity='.55'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+    }
+
+    .sheet { max-width: 980px; margin: 0 auto; padding: 2rem 1rem 1rem; }
+
+    .kicker {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: 1.4rem;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sheet h1 {
+      margin: 0.3rem 0 0.8rem;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(2.6rem, 9vw, 5rem);
+      line-height: 0.95;
+    }
+    .standfirst {
+      max-width: 34rem;
+      margin: 0 0 2.2rem;
+      padding: 0.1rem 0 0.1rem 0.9rem;
+      border-left: 6px solid var(--accent);
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    /* A "row" is a paragraph on the left and a note in the margin on the right. */
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 34rem) minmax(0, 15rem);
+      column-gap: 2.5rem;
+      align-items: start;
+      margin-bottom: 1.6rem;
+    }
+    .row p { margin: 0; font-size: 1rem; line-height: 1.75; }
+
+    .note {
+      margin: 0.2rem 0 0;
+      padding-left: 0.7rem;
+      border-left: 2px solid var(--ink);
+      font-family: var(--font-label);
+      font-size: 1.3rem;
+      line-height: 1.15;
+    }
+    .note mark { background: var(--accent); color: var(--ink); padding: 0 0.15rem; }
+
+    /* The interactive grid */
+    .board-wrap {
+      padding: 0.8rem;
+      background: var(--panel);
+      border: 2px solid var(--ink);
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 2px;
+    }
+    .cell {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      background: var(--paper);
+      border: 1px solid #c9c0ad;
+      font-family: var(--font-label);
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .cell.struck { opacity: 0.35; text-decoration: line-through; text-decoration-thickness: 2px; }
+    .cell.prime  { background: var(--accent); border: 2px solid var(--ink); font-weight: 700; opacity: 1; text-decoration: none; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+    .controls button {
+      padding: 0.45rem 0.9rem;
+      background: var(--panel);
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      box-shadow: 3px 3px 0 var(--ink);
+      color: var(--ink);
+      font-family: var(--font-nav);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .controls button:hover:not(:disabled) { background: var(--accent); }
+    .controls button:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .controls button:disabled { opacity: 0.45; cursor: default; }
+    .controls button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+    .status {
+      min-height: 3.2em;
+      margin: 0.8rem 0 0 !important;
+      font-family: var(--font-label);
+      font-size: 1.35rem !important;
+      line-height: 1.1 !important;
+    }
+
+    @media (max-width: 760px) {
+      .row { grid-template-columns: minmax(0, 1fr); row-gap: 0.7rem; }
+      .cell { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the note</a>
+
+  <div class="post-bar">
+    <a href="../index.html">&laquo; Noah's Webspace</a><span class="sep">/</span><a href="../writing.html">writing</a>
+  </div>
+
+  <main class="sheet" id="main">
+    <header>
+      <p class="kicker">note &middot; mathematics &middot; 2 December 2026</p>
+      <h1>the sieve, by hand</h1>
+      <p class="standfirst">A way of finding prime numbers that needs no division at all, only crossing things out.</p>
+    </header>
+
+    <div class="row">
+      <p>Write the numbers from 1 to 100 in a grid. Cross out 1: it isn't prime, and it would only get in the way. The first number left standing is 2, so it has to be prime. Circle it, then cross out every second number after it, because all of those are multiples of 2.</p>
+      <aside class="note">The idea belongs to the Greek mathematician Eratosthenes, who lived in the third century BC. It's a <mark>sieve</mark> because the composite numbers fall through and the primes stay behind.</aside>
+    </div>
+
+    <div class="row">
+      <p>The first number not yet crossed out is now 3. Circle it and cross out every third number after it. Then 5 (4 is already gone), then 7 (6 is gone too). Each time, whatever is still standing has to be prime, because nothing smaller divides it.</p>
+      <aside class="note">You can start crossing out at <mark>p &times; p</mark>, since anything smaller was already removed by a smaller prime. The grid below starts at 2p. It's slower, but easier to watch.</aside>
+    </div>
+
+    <div class="row">
+      <div class="board-wrap">
+        <div class="board" id="grid" role="group" aria-label="The numbers 1 to 100"></div>
+        <div class="controls">
+          <button type="button" id="next">Next prime</button>
+          <button type="button" id="reset">Start again</button>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+      <aside class="note">Try it. Press the button four times and then look at what's left.</aside>
+    </div>
+
+    <div class="row">
+      <p>After 7 you can stop. The next prime would be 11, and its first multiple that hasn't already been crossed out is 11 &times; 11 = 121, which is off the board. Everything still standing is prime, and there are 25 of them below 100.</p>
+      <aside class="note">Here they are: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.</aside>
+    </div>
+
+    <div class="row">
+      <p>What I like about it is that you can run it with a pencil, and that cleverer versions of the same idea are still used by computers to list primes. The interactive part of this page is a few dozen lines of JavaScript, sitting at the bottom of the page itself, if you'd like to look.</p>
+      <aside class="note">View source. Nothing is hidden.</aside>
+    </div>
+  </main>
+
+  <footer class="post-foot">
+    <p><a href="../index.html">&laquo; back to Noah's Webspace</a></p>
+    <p>Made by hand, mostly.</p>
+  </footer>
+
+  <script>
+    // THE SIEVE, step by step.
+    // Each number from 1 to 100 gets a box. "Next prime" finds the first
+    // number that hasn't been crossed out, circles it, and crosses out its multiples.
+    (function () {
+      var grid = document.getElementById("grid");
+      var statusLine = document.getElementById("status");
+      var nextButton = document.getElementById("next");
+      var resetButton = document.getElementById("reset");
+      var cells = [];   // cells[7] is the box that shows the number 7
+      var p;            // where we are up to
+
+      function build() {
+        grid.innerHTML = "";
+        for (var n = 1; n <= 100; n++) {
+          var box = document.createElement("div");
+          box.className = "cell";
+          box.textContent = n;
+          grid.appendChild(box);
+          cells[n] = box;
+        }
+        cells[1].classList.add("struck");   // 1 is not prime
+        p = 2;
+        nextButton.disabled = false;
+        statusLine.textContent = "1 is crossed out already. Press the button to find the next prime.";
+      }
+
+      // The next number up to 10 that hasn't been crossed out, or null if there isn't one.
+      function findNext() {
+        while (p <= 10 && cells[p].classList.contains("struck")) { p++; }
+        return p <= 10 ? p : null;
+      }
+
+      function step() {
+        var prime = findNext();
+        if (prime === null) { return; }
+        cells[prime].classList.add("prime");
+        for (var m = prime * 2; m <= 100; m += prime) { cells[m].classList.add("struck"); }
+        statusLine.textContent = prime + " is prime. Every multiple of " + prime + " is now crossed out.";
+        p = prime + 1;
+        if (findNext() === null) { finish(prime); }
+      }
+
+      function finish(last) {
+        for (var n = 2; n <= 100; n++) {
+          if (!cells[n].classList.contains("struck")) { cells[n].classList.add("prime"); }
+        }
+        statusLine.textContent = "After " + last + " we can stop. The 25 numbers left standing are all the primes below 100.";
+        nextButton.disabled = true;
+        resetButton.focus();
+      }
+
+      nextButton.addEventListener("click", step);
+      resetButton.addEventListener("click", build);
+      build();
+    })();
+  </script>
+</body>
+</html>

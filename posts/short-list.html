@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>seven websites that feel like somebody made them · Noah's Webspace</title>
+  <link rel="stylesheet" href="../style.css">
+
+  <!-- THIS POST'S OWN LOOK
+       A list laid out like the contents page of a zine: a big coloured title
+       band, huge outlined numbers, and every other entry pushed to the right. -->
+  <style>
+    .band {
+      padding: 2rem 1rem 1.6rem;
+      background: var(--accent);
+      border-bottom: 4px solid var(--ink);
+    }
+    .band-inner { max-width: 960px; margin: 0 auto; }
+    .kicker {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-label);
+      font-size: 1.4rem;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .band h1 {
+      margin: 0;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(2.3rem, 8.5vw, 5.2rem);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+    }
+
+    .zine { max-width: 960px; margin: 0 auto; padding: 1.8rem 1rem 1rem; }
+
+    /* Two columns of intro text, with a big first letter. */
+    .intro { columns: 2 18rem; column-gap: 2rem; margin-bottom: 2.4rem; }
+    .intro p { margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.7; }
+    .intro p:first-child::first-letter {
+      float: left;
+      margin: 0.1rem 0.5rem 0 0;
+      padding: 0.1rem 0.4rem 0.2rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 3.4rem;
+      line-height: 0.9;
+    }
+
+    .sites { list-style: none; margin: 0; padding: 0; }
+    .site {
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: 0 1.2rem;
+      max-width: 40rem;
+      padding: 1.1rem 0;
+      border-top: 3px solid var(--ink);
+    }
+    .site:nth-child(even) { margin-left: auto; }
+
+    .num {
+      font-family: var(--font-logo);
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--paper);                 /* fills the number with the page colour… */
+      -webkit-text-stroke: 2px var(--ink); /* …and outlines it in black */
+      paint-order: stroke fill;
+    }
+    .site h2 { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: 1.9rem; line-height: 1.05; }
+    .site h2 a { color: var(--link); }
+    .site .url { margin: 0.2rem 0 0.4rem; font-family: var(--font-label); font-size: 1.3rem; line-height: 1; color: var(--muted); }
+    .site p { margin: 0; font-size: 0.9375rem; }
+
+    .coda {
+      max-width: 40rem;
+      margin: 1.6rem 0 0;
+      padding: 0.8rem 1rem;
+      border: 2px solid var(--ink);
+      background: var(--panel);
+      font-size: 0.9375rem;
+    }
+
+    @media (max-width: 600px) {
+      .site { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0 0.7rem; }
+      .num { font-size: 2rem; }
+      .site h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the list</a>
+
+  <div class="post-bar">
+    <a href="../index.html">&laquo; Noah's Webspace</a><span class="sep">/</span><a href="../writing.html">writing</a>
+  </div>
+
+  <header class="band">
+    <div class="band-inner">
+      <p class="kicker">list &middot; the web &middot; 9 November 2026</p>
+      <h1>seven websites that feel like somebody made them</h1>
+    </div>
+  </header>
+
+  <main class="zine" id="main">
+    <div class="intro">
+      <p>You can usually tell when a website was made by a person rather than assembled from a template. The text is a bit odd, the layout does something unexpected, and there's a feeling that if you emailed the author they'd write back.</p>
+      <p>These are seven places that have that feeling, in no particular order. Some are journals, some are tools for finding more sites like them, and one is a place to put your own.</p>
+    </div>
+
+    <ol class="sites">
+      <li class="site">
+        <span class="num" aria-hidden="true">01</span>
+        <div>
+          <h2><a href="https://thehtml.review/">The HTML Review</a></h2>
+          <p class="url">thehtml.review</p>
+          <p>An annual journal of literature made to exist on the web. Every piece gets its own layout and its own idea of what a page can be, which is the main reason this site works the way it does.</p>
+        </div>
+      </li>
+      <li class="site">
+        <span class="num" aria-hidden="true">02</span>
+        <div>
+          <h2><a href="https://neocities.org/">Neocities</a></h2>
+          <p class="url">neocities.org</p>
+          <p>Free hosting for hand-made sites. If you want to put something like this online, it's a friendly place to start.</p>
+        </div>
+      </li>
+      <li class="site">
+        <span class="num" aria-hidden="true">03</span>
+        <div>
+          <h2><a href="https://wiby.me/">Wiby</a></h2>
+          <p class="url">wiby.me</p>
+          <p>A search engine for the small, plain, handmade web. It has a surprise-me button, which is the right way to use it.</p>
+        </div>
+      </li>
+      <li class="site">
+        <span class="num" aria-hidden="true">04</span>
+        <div>
+          <h2><a href="https://marginalia-search.com/">Marginalia Search</a></h2>
+          <p class="url">marginalia-search.com</p>
+          <p>An independent search engine that goes looking for personal and non-commercial sites, and tends to find the sort of pages the big engines bury.</p>
+        </div>
+      </li>
+      <li class="site">
+        <span class="num" aria-hidden="true">05</span>
+        <div>
+          <h2><a href="https://ooh.directory/">ooh.directory</a></h2>
+          <p class="url">ooh.directory</p>
+          <p>A hand-edited directory of blogs, sorted by what they are about. Good for finding one more person worth reading.</p>
+        </div>
+      </li>
+      <li class="site">
+        <span class="num" aria-hidden="true">06</span>
+        <div>
+          <h2><a href="https://gwern.net/">gwern.net</a></h2>
+          <p class="url">gwern.net</p>
+          <p>Very long essays, and an obsessive attitude to how the page itself should work. Not exactly handmade-looking, but unmistakably one person's.</p>
+        </div>
+      </li>
+      <li class="site">
+        <span class="num" aria-hidden="true">07</span>
+        <div>
+          <h2><a href="https://cursors.place/">Cursors Park</a></h2>
+          <p class="url">cursors.place</p>
+          <p>A place of refuge, which appeared in the HTML Review's fifth issue, where it asks whether it can sit next to you on the internet.</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="coda">Know one I've missed? <a href="mailto:you@example.com">Send it over</a> and it might get added to the <a href="../links.html">links page</a>.</p>
+  </main>
+
+  <footer class="post-foot">
+    <p><a href="../index.html">&laquo; back to Noah's Webspace</a></p>
+    <p>Made by hand, mostly.</p>
+  </footer>
+</body>
+</html>

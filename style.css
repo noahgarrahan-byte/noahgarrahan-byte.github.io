@@ -1,0 +1,516 @@
+/* ==========================================================================
+   NOAH'S WEBSPACE — shared stylesheet
+   Every page loads this file. Individual posts add their own <style> block
+   on top, which is how each article can look different.
+
+   Contents
+   1. Fonts
+   2. Colours and other settings  (change things here first)
+   3. Basics
+   4. Header and footer
+   5. Three-column page layout
+   6. Panels and navigation
+   7. Main column: welcome, photo, contents list
+   8. Diary table (writing page), links, small bits
+   9. Posts: the little bar at the top of every article
+   10. Small screens
+   ========================================================================== */
+
+
+/* 1. FONTS --------------------------------------------------------------
+   The font files live in the fonts/ folder, so the site works offline and
+   doesn't depend on Google. */
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("fonts/press-start-2p.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("fonts/pixelify-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("fonts/pixelify-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Silkscreen";
+  src: url("fonts/silkscreen-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Silkscreen";
+  src: url("fonts/silkscreen-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "VT323";
+  src: url("fonts/vt323.woff2") format("woff2");
+  font-display: swap;
+}
+
+
+/* 2. COLOURS AND SETTINGS -----------------------------------------------
+   Change a colour here and it changes everywhere. */
+
+:root {
+  --paper:      #f3eee3;   /* page background: warm off-white      */
+  --panel:      #fbf8f1;   /* boxes: very pale neutral             */
+  --panel-dim:  #ebe5d8;   /* a slightly darker neutral            */
+  --accent:     #c3d0da;   /* section headers, labels, highlights: dusty blue-grey */
+  --accent-lt:  #e3eaf0;   /* a lighter shade of the accent         */
+  --ink:        #1d1c1a;   /* text and borders: near-black         */
+  --muted:      #6a645a;   /* secondary text                       */
+  --link:       #0000cc;   /* traditional blue                     */
+  --visited:    #551a8b;   /* traditional visited colour           */
+
+  --font-logo:  "Press Start 2P", "Courier New", monospace;
+  --font-head:  "Pixelify Sans", "Trebuchet MS", sans-serif;
+  --font-nav:   "Silkscreen", "Courier New", monospace;
+  --font-label: "VT323", "Courier New", monospace;
+  --font-text:  Verdana, Geneva, sans-serif;
+
+  /* A very faint paper grain, drawn by the browser (no image file). */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .29 0 0 0 0 .2 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+/* 3. BASICS ------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 0.9375rem;      /* 15px */
+  line-height: 1.6;
+}
+
+a { color: var(--link); }
+a:visited { color: var(--visited); }
+a:hover { background: var(--accent); }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+img { max-width: 100%; height: auto; }
+
+/* "Skip to content" link: invisible until you tab to it. */
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+}
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 10;
+  padding: 0.4rem 0.7rem;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+
+/* 4. HEADER AND FOOTER -------------------------------------------------- */
+
+.site-header {
+  padding: 1.4rem 0 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 4px double var(--ink);
+}
+
+.logo {
+  margin: 0;
+  font-family: var(--font-logo);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 5.4vw, 2.6rem);
+  line-height: 1.35;
+  text-shadow: 3px 3px 0 var(--accent);
+}
+.logo a,
+.logo a:visited { color: var(--ink); text-decoration: none; }
+.logo a:hover { background: none; }
+
+.tagline {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-label);
+  font-size: 1.4rem;
+  line-height: 1.1;
+  color: var(--muted);
+}
+
+.site-footer {
+  margin-top: 1.5rem;
+  padding: 1rem 0 2rem;
+  border-top: 4px double var(--ink);
+  font-family: var(--font-label);
+  font-size: 1.3rem;
+  line-height: 1.3;
+  text-align: center;
+}
+.site-footer p { margin: 0.15rem 0; }
+
+
+/* 5. THREE-COLUMN LAYOUT ------------------------------------------------
+   Each box is placed on a named spot ("area") of the grid. On a wide
+   screen:      nav        main   side
+                currently  main   side
+   Small screens are handled at the bottom of this file. */
+
+.page {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 220px;
+  grid-template-areas:
+    "nav       main side"
+    "currently main side";
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.nav       { grid-area: nav; }
+.currently { grid-area: currently; }
+.main      { grid-area: main; }
+.side      { grid-area: side; }
+
+
+/* 6. PANELS AND NAVIGATION ---------------------------------------------- */
+
+.panel {
+  background: var(--panel);
+  border: 2px solid var(--ink);
+}
+.panel + .panel { margin-top: 1rem; }
+
+.panel-title {
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  background: var(--accent);
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+.panel-body { padding: 0.6rem; }
+
+/* Left navigation */
+.nav ul { list-style: none; margin: 0; padding: 0; }
+.nav li + li { border-top: 1px dotted var(--ink); }
+
+.nav a,
+.nav a:visited {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.6rem;
+  color: var(--ink);
+  font-family: var(--font-nav);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.nav a:hover { background: var(--accent); }
+.nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.nav svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
+
+/* "Currently…" status box */
+.currently dl { margin: 0; }
+.currently dt {
+  font-family: var(--font-label);
+  font-size: 1.2rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.currently dd {
+  margin: 0.1rem 0 0.7rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.currently dd:last-of-type { margin-bottom: 0.2rem; }
+.stamp {
+  margin: 0.5rem 0 0;
+  padding-top: 0.4rem;
+  border-top: 1px dotted var(--ink);
+  font-family: var(--font-label);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* Right sidebar */
+.side ul { list-style: none; margin: 0; padding: 0; }
+.elsewhere li + li { margin-top: 0.3rem; }
+.elsewhere a,
+.elsewhere a:visited {
+  font-family: var(--font-nav);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--link);
+}
+.elsewhere a::before { content: "> "; color: var(--ink); }
+.elsewhere a:hover { background: var(--accent); }
+
+.recent li + li {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px dotted var(--ink);
+}
+.recent time {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--muted);
+}
+.recent a { font-size: 0.8125rem; line-height: 1.35; }
+
+
+/* 7. MAIN COLUMN --------------------------------------------------------- */
+
+.main {
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  padding: 1.1rem 1.25rem 1.4rem;
+}
+.main > :first-child { margin-top: 0; }
+
+.section-title {
+  margin: 1.8rem 0 0.8rem;
+  padding: 0.25rem 0.65rem;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+.main > .section-title:first-child { margin-top: 0; }
+
+.main p { margin: 0 0 0.9rem; }
+.main .intro { font-size: 1rem; }
+
+/* The photograph */
+.photo { margin: 1.2rem 0 0; }
+.photo-box {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  padding: 1rem;
+  background: var(--panel-dim);
+  border: 2px dashed var(--ink);
+  font-family: var(--font-label);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--muted);
+}
+.photo img { display: block; width: 100%; border: 2px solid var(--ink); }
+.photo figcaption {
+  margin-top: 0.4rem;
+  font-family: var(--font-label);
+  font-size: 1.2rem;
+  line-height: 1.15;
+  color: var(--muted);
+}
+
+/* The contents list. Borrowed from the way The HTML Review lists its
+   pieces: a number, a title, what kind of thing it is, one line about it. */
+.issue-line {
+  margin: -0.2rem 0 1rem;
+  font-family: var(--font-label);
+  font-size: 1.3rem;
+  line-height: 1.1;
+  color: var(--muted);
+}
+
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc-item {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0 0.5rem;
+  padding: 0.9rem 0;
+  border-top: 2px solid var(--ink);
+}
+.toc-item:first-child { border-top: 0; padding-top: 0; }
+
+.toc-num {
+  font-family: var(--font-label);
+  font-size: 2.2rem;
+  line-height: 0.9;
+  color: var(--muted);
+}
+.toc-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.toc-meta {
+  margin: 0.3rem 0 0.4rem !important;
+  font-family: var(--font-label);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.toc-blurb { margin: 0 !important; font-size: 0.875rem; }
+
+/* The newest piece gets the big treatment (a nod to The Verge). */
+.toc-item.lead .toc-num { font-size: 3.4rem; }
+.toc-item.lead .toc-title { font-size: 2.1rem; line-height: 1.1; }
+.toc-item.lead .toc-blurb { font-size: 1rem; }
+
+/* The little square label saying what kind of thing a piece is. */
+.kind {
+  display: inline-block;
+  padding: 0 0.4rem;
+  background: var(--accent);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-transform: uppercase;
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+
+
+/* 8. DIARY TABLE, LINKS, SMALL BITS -------------------------------------- */
+
+.diary { width: 100%; border-collapse: collapse; }
+.diary th,
+.diary td {
+  padding: 0.55rem 0.6rem 0.55rem 0;
+  border-bottom: 1px dotted var(--ink);
+  text-align: left;
+  vertical-align: baseline;
+}
+.diary th {
+  font-family: var(--font-label);
+  font-size: 1.15rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+}
+.diary time {
+  font-family: var(--font-label);
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+.diary .t { font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; }
+
+.fact-list { margin: 0 0 1rem; }
+.fact-list dt {
+  margin-top: 0.6rem;
+  font-family: var(--font-label);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fact-list dd { margin: 0.1rem 0 0; }
+
+.link-list { list-style: none; margin: 0; padding: 0; }
+.link-list li { padding: 0.7rem 0; border-top: 1px dotted var(--ink); }
+.link-list li:first-child { border-top: 0; padding-top: 0; }
+.link-list a { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; }
+.link-list p { margin: 0.15rem 0 0 !important; font-size: 0.875rem; }
+
+/* A classic 88x31 button, because every old site had one. */
+.button-88x31 {
+  display: inline-grid;
+  place-items: center;
+  width: 88px;
+  height: 31px;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-logo);
+  font-size: 6px;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+.button-88x31:visited { color: var(--ink); }
+
+code {
+  padding: 0 0.25rem;
+  background: var(--panel-dim);
+  font-size: 0.9em;
+}
+
+
+/* 9. POSTS: THE BAR AT THE TOP OF EVERY ARTICLE -------------------------
+   Posts are free to look completely different, but this strip keeps a way
+   home on every one of them. */
+
+.post-bar {
+  padding: 0.35rem 1rem;
+  background: var(--panel);
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-label);
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.post-bar a { color: var(--ink); }
+.post-bar a:visited { color: var(--ink); }
+.post-bar .sep { padding: 0 0.4rem; color: var(--muted); }
+
+.post-foot {
+  padding: 1.2rem 1rem 2rem;
+  font-family: var(--font-label);
+  font-size: 1.3rem;
+  line-height: 1.3;
+  text-align: center;
+}
+.post-foot p { margin: 0.15rem 0; }
+
+
+/* 10. SMALL SCREENS -------------------------------------------------------
+   Under 860px the three columns stack: menu, then the writing, then the
+   status box, then the side links. */
+
+@media (max-width: 860px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "nav"
+      "main"
+      "currently"
+      "side";
+    grid-template-rows: auto;
+  }
+
+  /* The menu becomes a row of buttons. */
+  .nav ul { display: flex; flex-wrap: wrap; }
+  .nav li { flex: 1 1 auto; }
+  .nav li + li { border-top: 0; border-left: 1px dotted var(--ink); }
+  .nav a { justify-content: center; }
+
+  .main { padding: 1rem; }
+  .toc-item.lead .toc-title { font-size: 1.7rem; }
+}
+
+@media (max-width: 480px) {
+  .toc-item,
+  .toc-item.lead { grid-template-columns: 2.6rem minmax(0, 1fr); }
+  .toc-num,
+  .toc-item.lead .toc-num { font-size: 2rem; }
+  .diary .kind-col { display: none; }
+}
