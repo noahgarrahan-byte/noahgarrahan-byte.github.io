@@ -40,6 +40,7 @@
       var emptyRow = document.createElement("tr");
       var emptyCell = document.createElement("td");
       emptyCell.colSpan = 3;
+      emptyCell.className = "empty";
       emptyCell.textContent = "No posts yet — check back soon.";
       emptyRow.appendChild(emptyCell);
       tbody.appendChild(emptyRow);
@@ -74,6 +75,8 @@
     if (POSTS.length === 0) {
       var empty = document.createElement("li");
       empty.className = "toc-item";
+      empty.appendChild(make("span", "toc-num", "\u2013"));
+      empty.firstChild.setAttribute("aria-hidden", "true");
       var emptyBody = document.createElement("div");
       emptyBody.appendChild(make("p", "toc-blurb", "No posts yet — check back soon."));
       empty.appendChild(emptyBody);

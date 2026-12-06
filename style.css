@@ -414,6 +414,7 @@ img { max-width: 100%; height: auto; }
   white-space: nowrap;
 }
 .diary .t { font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; }
+.diary .empty { color: var(--muted); font-style: italic; }
 
 .fact-list { margin: 0 0 1rem; }
 .fact-list dt {
