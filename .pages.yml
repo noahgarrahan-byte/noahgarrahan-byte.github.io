@@ -15,7 +15,7 @@ content:
     path: posts
     format: yaml-frontmatter
     filename: "{year}-{month}-{day}-{fields.title}.md"
-    exclude: "_*"
+    exclude: ["_template.md"]
     media: images
     view:
       fields: [title, date]
