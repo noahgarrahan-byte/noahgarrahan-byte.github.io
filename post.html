@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post · T&amp;B</title>
+  <meta name="description" content="A post from T&B.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="typography.css">
+  <script src="vendor/marked.min.js"></script>
+  <style>
+    .article {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 2rem;
+    }
+    .article h1 {
+      margin: 0.3rem 0 1.2rem;
+      font-family: var(--font-head);
+      font-size: 2.6rem;
+      line-height: 1.1;
+    }
+    .article .kicker {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .article .body { font-size: 1.05rem; line-height: 1.7; }
+    .article .body h2, .article .body h3 { font-family: var(--font-head); line-height: 1.2; }
+    .article .body a { color: var(--link); }
+    .article .body img { max-width: 100%; }
+    .article .error { font-style: italic; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the post</a>
+
+  <div class="post-bar">
+    <a href="index.html">&laquo; T&amp;B</a><span class="sep">/</span><a href="writing.html">writing</a>
+  </div>
+
+  <main class="article" id="main">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title">Loading&hellip;</h1>
+    <div class="body" id="body"></div>
+  </main>
+
+  <footer class="post-foot">
+    <p><a href="index.html">&laquo; back to T&amp;B</a></p>
+    <p>Made by hand, mostly.</p>
+  </footer>
+
+  <script>
+    // Reads ?p=<post-file-name> and renders posts/<name>.md.
+    (function () {
+      var slug = new URLSearchParams(location.search).get("p") || "";
+      var titleEl = document.getElementById("title");
+      var kickerEl = document.getElementById("kicker");
+      var bodyEl = document.getElementById("body");
+
+      function fail(msg) {
+        titleEl.textContent = "Post not found";
+        bodyEl.innerHTML = "";
+        var p = document.createElement("p");
+        p.className = "error";
+        p.textContent = msg;
+        bodyEl.appendChild(p);
+      }
+
+      function parse(text) {
+        var match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+        var data = {}, body = text;
+        if (match) {
+          body = text.slice(match[0].length);
+          match[1].split(/\r?\n/).forEach(function (line) {
+            var i = line.indexOf(":");
+            if (i > -1) { data[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
+          });
+        }
+        return { data: data, body: body };
+      }
+
+      if (!/^[\w-]+$/.test(slug)) { fail("This link doesn't point to a post."); return; }
+
+      fetch("posts/" + slug + ".md")
+        .then(function (res) {
+          if (!res.ok) { throw new Error("not found"); }
+          return res.text();
+        })
+        .then(function (text) {
+          var post = parse(text);
+          var d = post.data;
+          document.title = (d.title || "Post") + " · T&B";
+          titleEl.textContent = d.title || "Untitled";
+          var bits = [];
+          if (d.kind) { bits.push(d.kind); }
+          if (d.topic) { bits.push(d.topic); }
+          if (d.date) { bits.push(d.date); }
+          kickerEl.textContent = bits.join(" · ");
+          bodyEl.innerHTML = marked.parse(post.body);
+        })
+        .catch(function () {
+          fail("Couldn't load that post — it may not exist yet, or you might be viewing this page offline (file://). Serve the folder over HTTP to read posts.");
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# Pages CMS configuration — edit content at app.pagescms.org
+# Docs: https://pagescms.org/docs/reference/
+
+media:
+  - name: images
+    label: Images
+    input: images
+    output: /images
+    extensions: [png, jpg, jpeg, webp, gif, svg]
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: posts
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{fields.title}.md"
+    exclude: "_*"
+    media: images
+    view:
+      fields: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: kind
+        label: Kind
+        type: select
+        required: false
+        options:
+          values:
+            - essay
+            - note
+            - list
+      - name: topic
+        label: Topic
+        type: string
+        required: false
+      - name: blurb
+        label: Homepage summary
+        type: text
+        required: false
+      - name: body
+        label: Post
+        type: rich-text
+        required: true

@@ -22,6 +22,11 @@
     return time;
   }
 
+  /* Posts are markdown files in posts/, viewed through post.html. */
+  function postUrl(post) {
+    return "post.html?p=" + encodeURIComponent(post.file);
+  }
+
   /* The "Currently…" box on every page. */
   document.querySelectorAll(".currently .panel-body").forEach(function (box) {
     var dl = document.createElement("dl");
@@ -56,7 +61,7 @@
       var tdTitle = document.createElement("td");
       tdTitle.className = "t";
       var link = make("a", null, post.title);
-      link.href = post.href;
+      link.href = postUrl(post);
       tdTitle.appendChild(link);
       tr.appendChild(tdTitle);
 
@@ -98,7 +103,7 @@
       var title = document.createElement("h3");
       title.className = "toc-title";
       var titleLink = make("a", null, post.title);
-      titleLink.href = post.href;
+      titleLink.href = postUrl(post);
       title.appendChild(titleLink);
       body.appendChild(title);
 
@@ -126,7 +131,7 @@
       var li = document.createElement("li");
       li.appendChild(makeTime(post));
       var link = make("a", null, post.title);
-      link.href = post.href;
+      link.href = postUrl(post);
       li.appendChild(link);
       ul.appendChild(li);
     });

@@ -1,54 +1,36 @@
 # T&B
 
-A hand-built personal website: plain HTML, CSS and a little JavaScript. No frameworks, no build step. Served free on GitHub Pages at `noahgarrahan-byte.github.io`.
+A hand-built personal website: plain HTML, CSS, Markdown posts and a little JavaScript. No frameworks. Served free on GitHub Pages at `noahgarrahan-byte.github.io`.
 
-**To look at it:** double-click `index.html`, or serve the folder with any static file server.
+## Writing a post (the easy way)
 
-## What's in the folder
+1. Go to **app.pagescms.org**, sign in with GitHub, and open this repository.
+2. Click **Posts → Create new**, fill in the title/date/kind/topic/summary, and write in the rich text editor.
+3. Publish. Pages CMS commits the file to `posts/`, GitHub Pages redeploys, and the post appears on the site.
 
-```
-index.html          the homepage (with "Latest writing")
-about.html          About
-writing.html        every post, as a dated list
-projects.html       Projects
-links.html          Links
-style.css           base fonts, colours and layout (pixel style)
-editorial.css       the newer editorial look layered on top
-typography.css      font choices for the editorial look
-site-data.js        every post's details + the "Currently" box — ONE place to edit
-site.js             fills the repeated lists on each page from site-data.js
-fonts/              the pixel fonts used by style.css
-posts/
-  sieve.html        a post with its own look: graph paper, margin notes, a JavaScript grid
-  receipt.html      a post with its own look: a till receipt
-  short-list.html   a post with its own look: a zine-style list
-  _template.html    copy this to start a new post
-```
+That's the whole flow — no code, no git commands.
 
-The three stylesheets load in order: `style.css`, then `editorial.css`, then
-`typography.css`. Each later file overrides the one before, which is how the
-site moved from the pixel look to the editorial look.
+## How the site works
 
-## Adding a new post
+- Pages are plain HTML: `index.html`, `about.html`, `writing.html`, `projects.html`, `links.html`, and `post.html` (the post viewer).
+- Posts are Markdown files in `posts/` with a small block of metadata at the top (title, date, kind, topic, blurb).
+- `posts-index.js` is **generated** — don't edit it. A GitHub Action (`.github/workflows/posts-index.yml`) rebuilds it from `posts/*.md` on every push, and `site.js` uses it to fill in the post lists on each page.
+- `post.html?p=<file-name>` fetches and renders a post's Markdown in the browser.
+- `site-data.js` holds the "Currently…" box. `site.js` fills it into every page.
+- `.pages.yml` configures Pages CMS (which fields editors see).
 
-1. Copy `posts/_template.html` to a new name, e.g. `posts/my-post.html`, and write it.
-2. Add an entry to the `POSTS` list at the top of `site-data.js`, at the position
-   that keeps the list newest-first. That's it — the homepage's "Latest writing"
-   and the Writing page's table update themselves, because `site.js` builds them
-   from `site-data.js` when the page loads.
+## Writing a post (the code way)
 
-If JavaScript is switched off, those lists stay empty. Everything else on the
-site still works.
+1. Copy `posts/_template.md` to `posts/my-post.md` and fill in the top block and the body.
+2. Commit and push (or just save the file — the Action rebuilds the index).
 
 ## Changing things
 
-- **Colours and fonts:** the `:root` blocks in `style.css`, `editorial.css` and
-  `typography.css` (later files win).
-- **"Currently…" box:** edit `CURRENTLY` in `site-data.js`. It updates on every page.
+- **Colours and fonts:** the `:root` blocks in `style.css`, `editorial.css` and `typography.css` (later files win).
+- **"Currently…" box:** edit `CURRENTLY` in `site-data.js`.
 - **The menu:** it's copied into every page. Search for `<nav class="nav panel"`.
 
-## Putting it online
+## Limits worth knowing
 
-This repo *is* the website: push to `main` and GitHub Pages publishes it
-automatically at `https://noahgarrahan-byte.github.io/`. Keep `index.html` at
-the top level.
+- Posts only render when the site is served over HTTP(S) — double-clicking `post.html` from disk won't load them (browser security blocks `fetch` on `file://`). Everything else works offline.
+- Markdown is rendered in the browser by `vendor/marked.min.js`. It's your own content, so no sanitising step.

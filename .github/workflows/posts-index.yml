@@ -1,0 +1,38 @@
+name: Update post index
+
+# Rebuilds posts-index.js whenever a markdown file in posts/ changes.
+# This is what makes new posts appear on the site without a build step.
+
+on:
+  push:
+    paths:
+      - "posts/**"
+      - "scripts/build-posts-index.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: node scripts/build-posts-index.js
+
+      - name: Commit the updated index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts-index.js
+          if git diff --cached --quiet; then
+            echo "Index unchanged, nothing to commit."
+          else
+            git commit -m "Update posts index [skip ci]"
+            git push
+          fi
