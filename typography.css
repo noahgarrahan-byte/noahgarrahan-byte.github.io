@@ -1,15 +1,13 @@
-/* Professional typography: Georgia for editorial text/headlines, Inter for interface text. */
+/* Clean sans-serif logo and editorial typography. */
 :root {
-  --font-logo: Georgia, "Times New Roman", serif;
+  --font-logo: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-head: Georgia, "Times New Roman", serif;
   --font-nav: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-label: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-text: Georgia, "Times New Roman", serif;
 }
 
-body {
-  font-family: var(--font-text);
-}
+body { font-family: var(--font-text); }
 
 .logo,
 .section-title,
@@ -34,7 +32,8 @@ body {
 }
 
 .logo {
+  font-family: var(--font-logo);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   text-shadow: none;
 }
