@@ -33,8 +33,18 @@
     box.appendChild(make("p", "stamp", "updated " + CURRENTLY.updated));
   });
 
-  /* The diary table on writing.html: one row per post. */
+  /* The diary table on writing.html: one row per post.
+     With no posts yet, leave a friendly placeholder row. */
   document.querySelectorAll("table.diary tbody").forEach(function (tbody) {
+    if (POSTS.length === 0) {
+      var emptyRow = document.createElement("tr");
+      var emptyCell = document.createElement("td");
+      emptyCell.colSpan = 3;
+      emptyCell.textContent = "No posts yet — check back soon.";
+      emptyRow.appendChild(emptyCell);
+      tbody.appendChild(emptyRow);
+      return;
+    }
     POSTS.forEach(function (post) {
       var tr = document.createElement("tr");
 
@@ -61,6 +71,15 @@
   /* The "Latest writing" list on the homepage. The newest post gets the
      "lead" treatment (bigger number and title), like before. */
   document.querySelectorAll("ul.toc").forEach(function (ul) {
+    if (POSTS.length === 0) {
+      var empty = document.createElement("li");
+      empty.className = "toc-item";
+      var emptyBody = document.createElement("div");
+      emptyBody.appendChild(make("p", "toc-blurb", "No posts yet — check back soon."));
+      empty.appendChild(emptyBody);
+      ul.appendChild(empty);
+      return;
+    }
     POSTS.forEach(function (post, i) {
       var li = document.createElement("li");
       li.className = i === 0 ? "toc-item lead" : "toc-item";
