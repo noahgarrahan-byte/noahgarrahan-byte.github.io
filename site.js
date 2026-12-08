@@ -136,4 +136,28 @@
       ul.appendChild(li);
     });
   });
+
+  /* Dark/light toggle, pinned to the top-right corner of every page.
+     The choice is remembered in localStorage; the tiny script in each
+     page's <head> applies it before first paint. */
+  var toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "theme-toggle";
+  toggle.title = "Toggle dark mode";
+
+  function syncToggle() {
+    var dark = document.documentElement.dataset.theme === "dark";
+    toggle.textContent = dark ? "\u263E" : "\u263C"; /* ☾ in dark, ☼ in light */
+    toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+  }
+
+  toggle.addEventListener("click", function () {
+    var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) { /* private mode etc. */ }
+    syncToggle();
+  });
+
+  syncToggle();
+  document.body.appendChild(toggle);
 })();

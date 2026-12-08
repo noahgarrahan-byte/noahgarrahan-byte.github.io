@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Post · T&amp;B</title>
   <meta name="description" content="A post from T&B.">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="editorial.css">
   <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="dark.css">
   <script src="vendor/marked.min.js"></script>
   <style>
     .article {
@@ -33,6 +35,18 @@
     .article .body a { color: var(--link); }
     .article .body img { max-width: 100%; }
     .article .error { font-style: italic; color: var(--muted); }
+
+    /* The fancy first letter: applied automatically to the opening
+       paragraph of every post. */
+    .article .body > p:first-of-type::first-letter {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 3.4em;
+      float: left;
+      line-height: 0.82;
+      padding: 0.06em 0.14em 0 0;
+      color: var(--ink);
+    }
   </style>
 </head>
 <body>
@@ -107,5 +121,9 @@
         });
     })();
   </script>
+
+  <script src="posts-index.js"></script>
+  <script src="site-data.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

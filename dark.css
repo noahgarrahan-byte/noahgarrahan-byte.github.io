@@ -1,0 +1,37 @@
+/* ==========================================================================
+   DARK THEME — loaded last, so it wins.
+   The tiny script in each page's <head> sets data-theme="dark" or "light"
+   before first paint; the toggle button (added by site.js) flips it and
+   remembers the choice in localStorage.
+   ========================================================================== */
+
+:root[data-theme="dark"] {
+  --paper:      #14161a;   /* page background */
+  --panel:      #1a1d22;   /* boxes */
+  --panel-dim:  #23272e;   /* a slightly lighter panel */
+  --accent:     #46586c;   /* headers, labels, highlights: deep slate */
+  --accent-lt:  #2b3542;
+  --ink:        #e9e4d8;   /* text and borders: warm off-white */
+  --muted:      #a29a89;
+  --link:       #8ab4ff;
+  --visited:    #c39ae0;
+}
+
+/* The theme toggle button, added by site.js. */
+.theme-toggle {
+  position: fixed;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 20;
+  padding: 0.3rem 0.6rem;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--accent); }
+.theme-toggle:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
