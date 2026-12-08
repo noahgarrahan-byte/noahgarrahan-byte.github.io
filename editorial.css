@@ -99,6 +99,15 @@ a[href^="http"]::after {
   text-decoration: none;
 }
 
+/* Wiki words get a dotted underline, after gwern.net. */
+a.wiki-link {
+  color: var(--link);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a.wiki-link:hover { background: var(--accent); }
+
 /* Hover preview card for links to posts, after The Pond. */
 .link-preview {
   position: fixed;

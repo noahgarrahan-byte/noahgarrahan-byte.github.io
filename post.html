@@ -75,9 +75,7 @@
       font-size: 4.4em;
       float: left;
       line-height: 0.85;
-      padding: 0.12em 0.22em 0.05em;
-      margin: 0.05em 0.18em 0 0;
-      border: 3px double var(--ink);
+      padding: 0.05em 0.18em 0 0;
       color: var(--ink);
     }
   </style>
@@ -149,6 +147,7 @@
           // ^[note] becomes a margin sidenote (see the .sn styles above).
           var md = post.body.replace(/\^\[([^\]\n]+)\]/g, '<span class="sn">$1</span>');
           bodyEl.innerHTML = marked.parse(md);
+          if (window.WIKI_LINKIFY) { window.WIKI_LINKIFY(); }
         })
         .catch(function () {
           fail("Couldn't load that post — it may not exist yet, or you might be viewing this page offline (file://). Serve the folder over HTTP to read posts.");
@@ -157,6 +156,8 @@
   </script>
 
   <script src="posts-index.js?v=2"></script>
+  <script src="wiki-words.js"></script>
+  <script src="wiki.js"></script>
   <script src="site.js?v=3"></script>
 </body>
 </html>
