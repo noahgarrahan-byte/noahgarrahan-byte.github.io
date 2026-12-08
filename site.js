@@ -1,8 +1,8 @@
 /* ==========================================================================
    SITE SCRIPT — fills in the repeated bits of every page.
-   It reads site-data.js and writes into the empty placeholders left in the
-   HTML (look for the comments that say "filled in by site.js").
-   If JavaScript is off, those lists just stay empty.
+   It reads posts-index.js (generated from posts/*.md) and writes into the
+   empty placeholders left in the HTML (look for the comments that say
+   "filled in by site.js"). If JavaScript is off, those lists stay empty.
    ========================================================================== */
 
 (function () {
@@ -26,17 +26,6 @@
   function postUrl(post) {
     return "post.html?p=" + encodeURIComponent(post.file);
   }
-
-  /* The "Currently…" box on every page. */
-  document.querySelectorAll(".currently .panel-body").forEach(function (box) {
-    var dl = document.createElement("dl");
-    ["reading", "learning", "working"].forEach(function (key) {
-      dl.appendChild(make("dt", null, key));
-      dl.appendChild(make("dd", null, CURRENTLY[key]));
-    });
-    box.appendChild(dl);
-    box.appendChild(make("p", "stamp", "updated " + CURRENTLY.updated));
-  });
 
   /* The diary table on writing.html: one row per post.
      With no posts yet, leave a friendly placeholder row. */

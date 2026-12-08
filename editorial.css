@@ -30,12 +30,9 @@ body {
 .tagline { font-size: 1.25rem; }
 
 .page {
-  grid-template-columns: minmax(0, 1fr) 230px;
-  grid-template-areas:
-    "nav nav"
-    "main currently"
-    "main side";
-  grid-template-rows: auto auto 1fr;
+  grid-template-columns: 180px minmax(0, 1fr) 230px;
+  grid-template-areas: "nav main side";
+  grid-template-rows: 1fr;
   column-gap: 2rem;
   row-gap: 1.2rem;
 }
@@ -54,8 +51,8 @@ body {
 .panel-body { padding: 0.6rem 0; }
 
 .nav {
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid #aaa49a;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 .nav .panel-title {
   display: inline-block;
@@ -63,22 +60,15 @@ body {
   border: 0;
   color: var(--muted);
 }
-.nav ul { display: inline-flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; }
-.nav li + li { border: 0; }
+.nav ul { display: block; }
+.nav li + li { border-top: 1px dotted var(--ink); }
 .nav a,
 .nav a:visited {
-  display: inline-block;
-  padding: 0.25rem 0;
-  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.8rem;
 }
-.nav a[aria-current="page"] {
-  background: transparent;
-  color: var(--link);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-.nav a:hover { background: var(--accent); }
 .nav svg { display: none; }
 
 .main {
@@ -98,10 +88,7 @@ body {
 .main p { max-width: 42rem; }
 .main .intro { font-size: 1.15rem; }
 
-.currently,
 .side { min-width: 0; }
-.currently dt { font-size: 1.15rem; }
-.currently dd { font-size: 0.9rem; }
 .side .panel + .panel { margin-top: 1rem; }
 .elsewhere a,
 .elsewhere a:visited { font-size: 0.7rem; }
@@ -152,14 +139,12 @@ a[href^="http"]::after {
     grid-template-areas:
       "nav"
       "main"
-      "currently"
       "side";
     row-gap: 0.8rem;
   }
-  .nav { padding-bottom: 0.6rem; }
-  .nav ul { display: inline-flex; }
+  .nav ul { display: flex; flex-wrap: wrap; }
   .nav li { flex: 0 0 auto; }
-  .nav li + li { border: 0; }
-  .nav a { justify-content: flex-start; }
+  .nav li + li { border-top: 0; border-left: 1px dotted var(--ink); }
+  .nav a { justify-content: center; }
   .main { max-width: none; }
 }

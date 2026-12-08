@@ -16,7 +16,6 @@ That's the whole flow — no code, no git commands.
 - Posts are Markdown files in `posts/` with a small block of metadata at the top (title, date, kind, topic, blurb).
 - `posts-index.js` is **generated** — don't edit it. A GitHub Action (`.github/workflows/posts-index.yml`) rebuilds it from `posts/*.md` on every push, and `site.js` uses it to fill in the post lists on each page.
 - `post.html?p=<file-name>` fetches and renders a post's Markdown in the browser.
-- `site-data.js` holds the "Currently…" box. `site.js` fills it into every page.
 - `.pages.yml` configures Pages CMS (which fields editors see).
 
 ## Writing a post (the code way)
@@ -27,7 +26,6 @@ That's the whole flow — no code, no git commands.
 ## Changing things
 
 - **Colours and fonts:** the `:root` blocks in `style.css`, `editorial.css` and `typography.css` (later files win).
-- **"Currently…" box:** edit `CURRENTLY` in `site-data.js`.
 - **The menu:** it's copied into every page. Search for `<nav class="nav panel"`.
 - **Sidenotes:** in a post body, write `^[like this]` — on wide screens it floats into the right margin, on narrow screens it becomes a small inline aside.
 - **Dark mode:** the ☾/☼ button top-right; choice is remembered per browser.

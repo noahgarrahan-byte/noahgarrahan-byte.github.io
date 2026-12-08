@@ -167,23 +167,20 @@ img { max-width: 100%; height: auto; }
 
 /* 5. THREE-COLUMN LAYOUT ------------------------------------------------
    Each box is placed on a named spot ("area") of the grid. On a wide
-   screen:      nav        main   side
-                currently  main   side
+   screen:      nav    main   side
    Small screens are handled at the bottom of this file. */
 
 .page {
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr) 220px;
   grid-template-areas:
-    "nav       main side"
-    "currently main side";
-  grid-template-rows: auto 1fr;
+    "nav main side";
+  grid-template-rows: 1fr;
   gap: 1rem;
   align-items: start;
 }
 
 .nav       { grid-area: nav; }
-.currently { grid-area: currently; }
 .main      { grid-area: main; }
 .side      { grid-area: side; }
 
@@ -227,31 +224,6 @@ img { max-width: 100%; height: auto; }
 .nav a:hover { background: var(--accent); }
 .nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .nav svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
-
-/* "Currently…" status box */
-.currently dl { margin: 0; }
-.currently dt {
-  font-family: var(--font-label);
-  font-size: 1.2rem;
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.currently dd {
-  margin: 0.1rem 0 0.7rem;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-}
-.currently dd:last-of-type { margin-bottom: 0.2rem; }
-.stamp {
-  margin: 0.5rem 0 0;
-  padding-top: 0.4rem;
-  border-top: 1px dotted var(--ink);
-  font-family: var(--font-label);
-  font-size: 1.1rem;
-  line-height: 1;
-  color: var(--muted);
-}
 
 /* Right sidebar */
 .side ul { list-style: none; margin: 0; padding: 0; }
@@ -484,8 +456,8 @@ code {
 
 
 /* 10. SMALL SCREENS -------------------------------------------------------
-   Under 860px the three columns stack: menu, then the writing, then the
-   status box, then the side links. */
+   Under 860px the columns stack: menu, then the writing, then the
+   side links. */
 
 @media (max-width: 860px) {
   .page {
@@ -493,7 +465,6 @@ code {
     grid-template-areas:
       "nav"
       "main"
-      "currently"
       "side";
     grid-template-rows: auto;
   }
