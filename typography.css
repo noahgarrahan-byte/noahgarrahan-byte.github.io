@@ -39,7 +39,6 @@ body { font-family: var(--font-text); }
 .diary th,
 .diary time,
 .kind,
-.issue-line,
 .site-footer {
   font-family: var(--font-label);
 }
