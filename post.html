@@ -61,20 +61,23 @@
     html, body { overflow-x: clip; }
 
     @font-face {
-      font-family: "Pirata One";
-      src: url("fonts/pirata-one.woff2") format("woff2");
-      font-weight: 400;
+      font-family: "UnifrakturCook";
+      src: url("fonts/unifraktur-cook.woff2") format("woff2");
+      font-weight: 700;
       font-display: swap;
     }
 
     /* The fancy first letter: applied automatically to the opening
-       paragraph of every post. */
+       paragraph of every post. An illuminated-manuscript initial —
+       blackletter in a double-rule frame. */
     .article .body > p:first-of-type::first-letter {
-      font-family: "Pirata One", var(--font-head);
-      font-size: 4.2em;
+      font-family: "UnifrakturCook", "Pirata One", var(--font-head);
+      font-size: 4.4em;
       float: left;
-      line-height: 0.8;
-      padding: 0.05em 0.18em 0 0;
+      line-height: 0.85;
+      padding: 0.12em 0.22em 0.05em;
+      margin: 0.05em 0.18em 0 0;
+      border: 3px double var(--ink);
       color: var(--ink);
     }
   </style>
