@@ -60,15 +60,21 @@
     }
     html, body { overflow-x: clip; }
 
+    @font-face {
+      font-family: "Pirata One";
+      src: url("fonts/pirata-one.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+
     /* The fancy first letter: applied automatically to the opening
        paragraph of every post. */
     .article .body > p:first-of-type::first-letter {
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 4.6em;
+      font-family: "Pirata One", var(--font-head);
+      font-size: 4.2em;
       float: left;
-      line-height: 0.78;
-      padding: 0.08em 0.16em 0 0;
+      line-height: 0.8;
+      padding: 0.05em 0.18em 0 0;
       color: var(--ink);
     }
   </style>
