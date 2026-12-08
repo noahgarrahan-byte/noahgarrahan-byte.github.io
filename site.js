@@ -150,9 +150,19 @@
   syncToggle();
   document.body.appendChild(toggle);
 
-  /* Hover previews for links to posts — after The Pond and gwern.net.
-     Resting on a post link shows its title, meta and summary. */
+  /* Hover previews for links — after The Pond and gwern.net.
+     Post links show title, meta and summary; links to the site's own
+     pages show the page name. External links show nothing. */
   var preview = null;
+  var previewTimer = null;
+
+  var PAGE_NAMES = {
+    "index.html": "Home",
+    "about.html": "About",
+    "writing.html": "Writing",
+    "projects.html": "Projects",
+    "links.html": "Links"
+  };
 
   function findPost(file) {
     for (var i = 0; i < POSTS.length; i++) {
@@ -161,20 +171,39 @@
     return null;
   }
 
-  function showPreview(post, anchor) {
+  function previewTarget(a) {
+    var raw = a.getAttribute("href") || "";
+    if (raw.indexOf("post.html") !== -1) {
+      var m = raw.match(/[?&]p=([^&]+)/);
+      var file = m ? decodeURIComponent(m[1]) : "";
+      var post = file ? findPost(file) : null;
+      return post ? { post: post } : null;
+    }
+    var page = raw.replace(/^\.\//, "").split("#")[0].split("?")[0];
+    if (PAGE_NAMES[page]) { return { page: PAGE_NAMES[page] }; }
+    return null;
+  }
+
+  function showPreview(target, anchor) {
     if (!preview) {
       preview = document.createElement("div");
       preview.className = "link-preview";
       document.body.appendChild(preview);
     }
     preview.textContent = "";
-    preview.appendChild(make("strong", null, post.title));
-    var metaBits = [post.kind, post.topic, post.date].filter(Boolean);
-    if (metaBits.length) {
-      preview.appendChild(make("p", "lp-meta", metaBits.join(" · ")));
-    }
-    if (post.blurb) {
-      preview.appendChild(make("p", "lp-blurb", post.blurb));
+    if (target.post) {
+      var post = target.post;
+      preview.appendChild(make("strong", null, post.title));
+      var metaBits = [post.kind, post.topic, post.date].filter(Boolean);
+      if (metaBits.length) {
+        preview.appendChild(make("p", "lp-meta", metaBits.join(" · ")));
+      }
+      if (post.blurb) {
+        preview.appendChild(make("p", "lp-blurb", post.blurb));
+      }
+    } else {
+      preview.appendChild(make("strong", null, target.page));
+      preview.appendChild(make("p", "lp-meta", "a page on this site"));
     }
     preview.hidden = false;
 
@@ -190,26 +219,28 @@
     if (preview) { preview.hidden = true; }
   }
 
+  function anchorOf(e) {
+    return e.target && e.target.closest ? e.target.closest("a") : null;
+  }
+
   document.addEventListener("mouseover", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest("a") : null;
-    if (!a || !a.href || a.href.indexOf("post.html") === -1) { hidePreview(); return; }
-    var file = "";
-    try { file = new URL(a.href).searchParams.get("p") || ""; } catch (err) { /* relative URL */ }
-    if (!file) {
-      var m = a.href.match(/[?&]p=([^&]+)/);
-      file = m ? decodeURIComponent(m[1]) : "";
-    }
-    var post = file ? findPost(file) : null;
-    if (post) { showPreview(post, a); } else { hidePreview(); }
+    var a = anchorOf(e);
+    var target = a ? previewTarget(a) : null;
+    clearTimeout(previewTimer);
+    if (!target) { hidePreview(); return; }
+    previewTimer = setTimeout(function () { showPreview(target, a); }, 180);
   });
 
   document.addEventListener("mouseout", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest("a") : null;
-    if (a && a.href && a.href.indexOf("post.html") !== -1 &&
-        !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("a") === a)) {
+    var a = anchorOf(e);
+    if (a && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("a") === a)) {
+      clearTimeout(previewTimer);
       hidePreview();
     }
   });
 
-  window.addEventListener("scroll", hidePreview, { passive: true });
+  window.addEventListener("scroll", function () {
+    clearTimeout(previewTimer);
+    hidePreview();
+  }, { passive: true });
 })();
