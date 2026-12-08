@@ -1,4 +1,4 @@
-# T&B
+# Truth & Beauty
 
 A hand-built personal website: plain HTML, CSS, Markdown posts and a little JavaScript. No frameworks. Served free on GitHub Pages at `noahgarrahan-byte.github.io`.
 

@@ -147,7 +147,7 @@
 
   function syncToggle() {
     var dark = document.documentElement.dataset.theme === "dark";
-    toggle.textContent = dark ? "\u263E" : "\u263C"; /* ☾ in dark, ☼ in light */
+    toggle.textContent = dark ? "☼ light" : "☾ dark";
     toggle.setAttribute("aria-pressed", dark ? "true" : "false");
   }
 
