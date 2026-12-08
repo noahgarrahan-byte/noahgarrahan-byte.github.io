@@ -30,8 +30,8 @@ body {
 .tagline { font-size: 1.25rem; }
 
 .page {
-  grid-template-columns: 180px minmax(0, 1fr) 230px;
-  grid-template-areas: "nav main side";
+  grid-template-columns: 180px minmax(0, 1fr);
+  grid-template-areas: "nav main";
   grid-template-rows: 1fr;
   column-gap: 2rem;
   row-gap: 1.2rem;
@@ -88,10 +88,6 @@ body {
 .main p { max-width: 42rem; }
 .main .intro { font-size: 1.15rem; }
 
-.side { min-width: 0; }
-.side .panel + .panel { margin-top: 1rem; }
-.elsewhere a,
-.elsewhere a:visited { font-size: 0.7rem; }
 .site-footer { margin-top: 1.5rem; }
 
 /* External links get a little arrow, after gwern.net and The Pond. */
@@ -138,8 +134,7 @@ a[href^="http"]::after {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "nav"
-      "main"
-      "side";
+      "main";
     row-gap: 0.8rem;
   }
   .nav ul { display: flex; flex-wrap: wrap; }

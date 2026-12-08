@@ -172,9 +172,9 @@ img { max-width: 100%; height: auto; }
 
 .page {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr) 220px;
+  grid-template-columns: 190px minmax(0, 1fr);
   grid-template-areas:
-    "nav main side";
+    "nav main";
   grid-template-rows: 1fr;
   gap: 1rem;
   align-items: start;
@@ -182,7 +182,6 @@ img { max-width: 100%; height: auto; }
 
 .nav       { grid-area: nav; }
 .main      { grid-area: main; }
-.side      { grid-area: side; }
 
 
 /* 6. PANELS AND NAVIGATION ---------------------------------------------- */
@@ -224,20 +223,6 @@ img { max-width: 100%; height: auto; }
 .nav a:hover { background: var(--accent); }
 .nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .nav svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
-
-/* Right sidebar */
-.side ul { list-style: none; margin: 0; padding: 0; }
-.elsewhere li + li { margin-top: 0.3rem; }
-.elsewhere a,
-.elsewhere a:visited {
-  font-family: var(--font-nav);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--link);
-}
-.elsewhere a::before { content: "> "; color: var(--ink); }
-.elsewhere a:hover { background: var(--accent); }
 
 .recent li + li {
   margin-top: 0.6rem;
@@ -386,7 +371,13 @@ img { max-width: 100%; height: auto; }
   white-space: nowrap;
 }
 .diary .t { font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; }
-.diary .empty { color: var(--muted); font-style: italic; }
+/* The "no posts yet" placeholder, same on the homepage list and the
+   writing table. */
+.empty-note {
+  margin: 0 !important;
+  font-style: italic;
+  color: var(--muted);
+}
 
 .fact-list { margin: 0 0 1rem; }
 .fact-list dt {
@@ -456,16 +447,14 @@ code {
 
 
 /* 10. SMALL SCREENS -------------------------------------------------------
-   Under 860px the columns stack: menu, then the writing, then the
-   side links. */
+   Under 860px the columns stack: menu, then the writing. */
 
 @media (max-width: 860px) {
   .page {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "nav"
-      "main"
-      "side";
+      "main";
     grid-template-rows: auto;
   }
 
