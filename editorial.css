@@ -116,6 +116,36 @@ a[href^="http"]::after {
   text-decoration: none;
 }
 
+/* Hover preview card for links to posts, after The Pond. */
+.link-preview {
+  position: fixed;
+  z-index: 40;
+  width: 17rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.18);
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.link-preview[hidden] { display: none; }
+.link-preview strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+.link-preview .lp-meta {
+  margin: 0.25rem 0 0.4rem;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.link-preview .lp-blurb { margin: 0; color: var(--ink); }
+
 @media (max-width: 860px) {
   .page {
     grid-template-columns: minmax(0, 1fr);

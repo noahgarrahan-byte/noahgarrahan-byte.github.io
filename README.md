@@ -29,6 +29,8 @@ That's the whole flow — no code, no git commands.
 - **Colours and fonts:** the `:root` blocks in `style.css`, `editorial.css` and `typography.css` (later files win).
 - **"Currently…" box:** edit `CURRENTLY` in `site-data.js`.
 - **The menu:** it's copied into every page. Search for `<nav class="nav panel"`.
+- **Sidenotes:** in a post body, write `^[like this]` — on wide screens it floats into the right margin, on narrow screens it becomes a small inline aside.
+- **Dark mode:** the ☾/☼ button top-right; choice is remembered per browser.
 
 ## Limits worth knowing
 
