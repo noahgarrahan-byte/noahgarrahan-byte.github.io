@@ -13,15 +13,30 @@
   var terms = (window.WIKI_WORDS || []).slice();
   if (!terms.length) { return; }
 
-  /* Longest first, so "GitHub Pages" wins over "GitHub". */
-  terms.sort(function (a, b) { return b.length - a.length; });
+  /* Entries may be "word" or "word=Article Title" — the part before "="
+     is what gets matched in the text, the part after is the Wikipedia
+     article it links to. */
+  var entries = terms.map(function (t) {
+    var i = t.indexOf("=");
+    return i === -1
+      ? { match: t, title: t }
+      : { match: t.slice(0, i).trim(), title: t.slice(i + 1).trim() };
+  });
+
+  /* Longest match first, so "GitHub Pages" wins over "GitHub". */
+  entries.sort(function (a, b) { return b.match.length - a.match.length; });
+
+  var titleByMatch = {};
+  entries.forEach(function (e) {
+    titleByMatch[e.match.toLowerCase()] = e.title;
+  });
 
   function escapeRe(s) {
     return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
   var pattern = new RegExp(
-    "\\b(?:" + terms.map(escapeRe).join("|") + ")\\b",
+    "\\b(?:" + entries.map(function (e) { return escapeRe(e.match); }).join("|") + ")\\b",
     "gi"
   );
 
@@ -47,7 +62,9 @@
       }
       var a = document.createElement("a");
       a.className = "wiki-link";
-      a.href = wikiUrl(m[0]);
+      var title = titleByMatch[m[0].toLowerCase()] || m[0];
+      a.href = wikiUrl(title);
+      a.setAttribute("data-wiki-title", title);
       a.textContent = m[0];
       frag.appendChild(a);
       last = m.index + m[0].length;
@@ -109,7 +126,7 @@
   }
 
   function showWikiPreview(a) {
-    var term = a.textContent;
+    var term = a.getAttribute("data-wiki-title") || a.textContent;
     var el = ensurePreview();
     el.textContent = "";
     el.appendChild(make("strong", null, term));

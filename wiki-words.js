@@ -7,6 +7,10 @@
    only, so "AI" won't link inside "said". Longer phrases win over
    shorter overlapping ones. Keep terms capitalised the way you'd write
    them naturally — matching ignores case anyway.
+
+   To link a word to a differently-named article, write
+   "word=Article Title" — e.g. "Streisand=Streisand effect" makes the
+   word "Streisand" open the Streisand effect article, not the singer.
    ========================================================================== */
 
 var WIKI_WORDS = [
@@ -32,5 +36,8 @@ var WIKI_WORDS = [
   "Gwern Branwen",
   "TurnTrout",
   "The Pond",
-  "The HTML Review"
+  "The HTML Review",
+  "Streisand=Streisand effect",
+  "Streisand effect",
+  "Pete Hegseth"
 ];
