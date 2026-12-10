@@ -61,17 +61,16 @@
     html, body { overflow-x: clip; }
 
     @font-face {
-      font-family: "Mea Culpa";
-      src: url("fonts/mea-culpa.woff2") format("woff2");
+      font-family: "Deutsche Zierschrift";
+      src: url("fonts/deutsche-zierschrift.woff") format("woff");
       font-weight: 400;
       font-display: swap;
     }
 
     /* The fancy first letter: applied automatically to the opening
-       paragraph of every post. An illuminated-manuscript initial —
-       blackletter in a double-rule frame. */
+       paragraph of every post. */
     .article .body > p:first-of-type::first-letter {
-      font-family: "Mea Culpa", "UnifrakturCook", var(--font-head);
+      font-family: "Deutsche Zierschrift", "Mea Culpa", var(--font-head);
       font-size: 4.4em;
       float: left;
       line-height: 0.85;
