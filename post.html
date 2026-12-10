@@ -60,6 +60,12 @@
     }
     html, body { overflow-x: clip; }
 
+    @media (max-width: 30rem) {
+      .article { padding: 1rem 0.4rem 1.5rem; }
+      .article h1 { font-size: 2rem; }
+      .article .body > p:first-of-type::first-letter { font-size: 3.4em; }
+    }
+
     @font-face {
       font-family: "Deutsche Zierschrift";
       src: url("fonts/deutsche-zierschrift.woff") format("woff");
