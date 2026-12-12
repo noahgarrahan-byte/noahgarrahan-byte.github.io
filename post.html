@@ -124,10 +124,25 @@
         var data = {}, body = text;
         if (match) {
           body = text.slice(match[0].length);
-          match[1].split(/\r?\n/).forEach(function (line) {
-            var i = line.indexOf(":");
-            if (i > -1) { data[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
-          });
+          var lines = match[1].split(/\r?\n/);
+          for (var i = 0; i < lines.length; i++) {
+            var line = lines[i];
+            var idx = line.indexOf(":");
+            if (idx === -1) { continue; }
+            var key = line.slice(0, idx).trim();
+            var value = line.slice(idx + 1).trim();
+            // YAML block scalar (">-", "|-", etc.): continues on the
+            // following indented lines.
+            if (/^[|>][+-]?$/.test(value)) {
+              var folded = value.charAt(0) === ">";
+              var parts = [];
+              while (i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) {
+                parts.push(lines[++i].trim());
+              }
+              value = folded ? parts.join(" ") : parts.join("\n");
+            }
+            data[key] = value;
+          }
         }
         return { data: data, body: body };
       }

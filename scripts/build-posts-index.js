@@ -12,10 +12,25 @@ function parseFrontmatter(text) {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!match) { return { data: {}, body: text }; }
   const data = {};
-  for (const line of match[1].split(/\r?\n/)) {
+  const lines = match[1].split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     const idx = line.indexOf(":");
     if (idx === -1) { continue; }
-    data[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+    const key = line.slice(0, idx).trim();
+    let value = line.slice(idx + 1).trim();
+    // YAML block scalar (">-", ">", "|-", "|"): value continues on the
+    // following indented lines. ">" folds them into one line, "|" keeps
+    // the line breaks.
+    if (/^[|>][+-]?$/.test(value)) {
+      const folded = value[0] === ">";
+      const parts = [];
+      while (i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) {
+        parts.push(lines[++i].trim());
+      }
+      value = folded ? parts.join(" ") : parts.join("\n");
+    }
+    data[key] = value;
   }
   return { data, body: text.slice(match[0].length) };
 }
