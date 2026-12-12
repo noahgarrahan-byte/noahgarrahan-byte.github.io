@@ -34,6 +34,8 @@
     .article .body h2, .article .body h3 { font-family: var(--font-head); line-height: 1.2; }
     .article .body a { color: var(--link); }
     .article .body img { max-width: 100%; }
+    .article .comments { margin-top: 2.5rem; }
+    .article .comments .section-title { margin-top: 0; }
     .article .error { font-style: italic; color: var(--muted); }
 
     /* Sidenotes: write ^[like this] in a post. On wide screens the note
@@ -96,6 +98,7 @@
     <p class="kicker" id="kicker"></p>
     <h1 id="title">Loading&hellip;</h1>
     <div class="body" id="body"></div>
+    <div class="comments" id="comments"></div>
   </main>
 
   <footer class="post-foot">
@@ -168,6 +171,24 @@
           var md = post.body.replace(/\^\[([^\]\n]+)\]/g, '<span class="sn">$1</span>');
           bodyEl.innerHTML = marked.parse(md);
           if (window.WIKI_LINKIFY) { window.WIKI_LINKIFY(); }
+
+          // Comments via utterances — stored as GitHub Issues on the repo.
+          // issue-term="url" includes the ?p=slug, so each post gets its
+          // own thread. Loaded only after a post renders.
+          var comments = document.getElementById("comments");
+          comments.textContent = "";
+          var ch = document.createElement("h2");
+          ch.className = "section-title";
+          ch.textContent = "Comments";
+          comments.appendChild(ch);
+          var cs = document.createElement("script");
+          cs.src = "https://utteranc.es/client.js";
+          cs.setAttribute("repo", "noahgarrahan-byte/noahgarrahan-byte.github.io");
+          cs.setAttribute("issue-term", "url");
+          cs.setAttribute("theme", document.documentElement.dataset.theme === "dark" ? "github-dark" : "github-light");
+          cs.setAttribute("crossorigin", "anonymous");
+          cs.async = true;
+          comments.appendChild(cs);
         })
         .catch(function () {
           fail("Couldn't load that post — it may not exist yet, or you might be viewing this page offline (file://). Serve the folder over HTTP to read posts.");
