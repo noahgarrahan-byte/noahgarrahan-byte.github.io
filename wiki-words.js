@@ -14,19 +14,7 @@
    ========================================================================== */
 
 var WIKI_WORDS = [
-  "Wikipedia",
-  "GitHub",
   "GitHub Pages",
-  "JavaScript",
-  "HTML",
-  "CSS",
-  "Markdown",
-  "artificial intelligence",
-  "machine learning",
-  "large language model",
-  "mathematics",
-  "economics",
-  "technology",
   "rationality",
   "LessWrong",
   "The Verge",

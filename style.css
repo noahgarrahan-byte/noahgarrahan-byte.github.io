@@ -476,3 +476,32 @@ code {
   .toc-item.lead .toc-num { font-size: 2rem; }
   .diary .kind-col { display: none; }
 }
+
+/* Sand brush page. */
+.sand-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin: 0.75rem 0 0.5rem;
+  font-size: 0.9rem;
+}
+.sand-toolbar button {
+  font: inherit;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.sand-toolbar button:hover { background: var(--ink); color: var(--paper); }
+#sand-canvas {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  border: 1px solid var(--ink);
+  image-rendering: pixelated;
+  cursor: crosshair;
+  touch-action: none;
+}

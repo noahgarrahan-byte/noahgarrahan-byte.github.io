@@ -1,0 +1,90 @@
+/* ==========================================================================
+   FUN MODE — loaded last, so it wins.
+   The toggle button (added by site.js) sets data-fun="true" on <html> and
+   remembers the choice in localStorage. This file swaps the editorial
+   serif fonts for the pixel fonts already bundled in fonts/, gives the
+   page a retro cursor, and hosts the sparkle canvas (also added by
+   site.js) that floats above the content.
+   ========================================================================== */
+
+/* The font files are declared in style.css; here we just re-point the
+   font variables at them. */
+:root[data-fun="true"] {
+  --font-logo:  "Press Start 2P", "Courier New", monospace;
+  --font-head:  "Pixelify Sans", "Trebuchet MS", sans-serif;
+  --font-nav:   "Silkscreen", "Courier New", monospace;
+  --font-label: "VT323", "Courier New", monospace;
+  --font-text:  "Silkscreen", "Courier New", monospace;
+}
+
+/* VT323 and Silkscreen render small; nudge the sizes up a touch. */
+html[data-fun="true"] body { font-size: 1.05rem; }
+html[data-fun="true"] .nav a,
+html[data-fun="true"] .tagline,
+html[data-fun="true"] .site-footer,
+html[data-fun="true"] .post-bar,
+html[data-fun="true"] .post-foot { font-size: 1.45rem; }
+html[data-fun="true"] .toc-num,
+html[data-fun="true"] .toc-meta,
+html[data-fun="true"] .toc-blurb,
+html[data-fun="true"] .diary th,
+html[data-fun="true"] .diary time,
+html[data-fun="true"] .kind,
+html[data-fun="true"] .recent time,
+html[data-fun="true"] .panel-title { font-size: 1.45rem; }
+html[data-fun="true"] .logo { font-size: clamp(1.1rem, 4.6vw, 2rem); }
+
+/* Retro cursor: a plain arrow for everything, pointer over links. */
+html[data-fun="true"],
+html[data-fun="true"] body { cursor: crosshair; }
+html[data-fun="true"] a,
+html[data-fun="true"] button,
+html[data-fun="true"] .nav a,
+html[data-fun="true"] input,
+html[data-fun="true"] textarea,
+html[data-fun="true"] select { cursor: pointer; }
+
+/* Sparkles live on their own canvas ABOVE the content, so they stay
+   bright no matter what surface they're over. */
+#fun-spark {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+/* The sand canvas sits behind all content and slides off to the left
+   once it's full (the transform transition is set from site.js). */
+#fun-sand {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+/* The fun toggle button — identical size and shape to .theme-toggle in
+   dark.css, just parked to its left. */
+.fun-toggle {
+  position: fixed;
+  top: 0.6rem;
+  right: 6.2rem;
+  z-index: 20;
+  padding: 0.3rem 0.6rem;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.fun-toggle:hover { background: var(--accent); }
+.fun-toggle:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .fun-toggle { right: auto; left: 0.6rem; top: 3.4rem; }
+}
