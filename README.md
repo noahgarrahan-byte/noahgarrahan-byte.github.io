@@ -1,36 +1,25 @@
-# Truth & Beauty
+My personal blogging website. Lives on Github Pages `noahgarrahan-byte.github.io`. The name was inspired by the old names for the top and bottom quarks.
 
-A hand-built personal website: plain HTML, CSS, Markdown posts and a little JavaScript. No frameworks. Served free on GitHub Pages at `noahgarrahan-byte.github.io`.
+## Writing and uploading a post
+To write and upload a post, I go to **app.pagescms.org** sign in with Github and open this repo. Then I can add a title, type, topic and summary and write in rich text. Then I can publish on Pages.
+Alternatively, I can write one in the code but this is more difficult. 
 
-## Writing a post (the easy way)
+## How the site is built
+Each page is a html file. Each post is a .md file. `posts-index.js` is a collection of all the posts. The posts themselves I wrote in obsidian and then uploaded to pages.
 
-1. Go to **app.pagescms.org**, sign in with GitHub, and open this repository.
-2. Click **Posts → Create new**, fill in the title/date/kind/topic/summary, and write in the rich text editor.
-3. Publish. Pages CMS commits the file to `posts/`, GitHub Pages redeploys, and the post appears on the site.
+## Comments
+I used [utterances](https://utteranc.es) to allow for signed in Github users to comment on posts. It saves each comment as a Github issue.
+  
+## Themes
+I added a 'fun' switch and a dark/light mode toggle. The fun mode changes the font to an early Mac font and shoots confetti cannons. 
 
-That's the whole flow — no code, no git commands.
-
-## How the site works
-
-- Pages are plain HTML: `index.html`, `about.html`, `writing.html`, `projects.html`, `links.html`, and `post.html` (the post viewer).
-- Posts are Markdown files in `posts/` with a small block of metadata at the top (title, date, kind, topic, blurb).
-- `posts-index.js` is **generated** — don't edit it. A GitHub Action (`.github/workflows/posts-index.yml`) rebuilds it from `posts/*.md` on every push, and `site.js` uses it to fill in the post lists on each page.
-- `post.html?p=<file-name>` fetches and renders a post's Markdown in the browser.
-- `.pages.yml` configures Pages CMS (which fields editors see).
-
-## Writing a post (the code way)
-
-1. Copy `posts/_template.md` to `posts/my-post.md` and fill in the top block and the body.
-2. Commit and push (or just save the file — the Action rebuilds the index).
+## Wiki Links
+I was inspired by Gwern.net for the wiki links. Wiki.js does the linking and wiki-words.js is the list of words to look for. To make a new word link to Wikipedia I add it to the list.
 
 ## Changing things
+**Colours and fonts:** they're all set in `:root` blocks at the top of `style.css`, `editorial.css` and `typography.css`. The later files override earlier ones
+- **The menu:** the nav is copied into every single page instead of being shared. If I want to change it, I search for `<nav class="nav panel"` and edit each copy. .
+- **Sidenotes:** inside a post I can write `^[like this]` and it floats out into the margin on wide screens.
+- **Cache-busting:** my CSS and JS links have `?v=` numbers on the end (like `fun.css?v=3`). If I edit one of those files I have to bump the number.
 
-- **Colours and fonts:** the `:root` blocks in `style.css`, `editorial.css` and `typography.css` (later files win).
-- **The menu:** it's copied into every page. Search for `<nav class="nav panel"`.
-- **Sidenotes:** in a post body, write `^[like this]` — on wide screens it floats into the right margin, on narrow screens it becomes a small inline aside.
-- **Dark mode:** the ☾/☼ button top-right; choice is remembered per browser.
-
-## Limits worth knowing
-
-- Posts only render when the site is served over HTTP(S) — double-clicking `post.html` from disk won't load them (browser security blocks `fetch` on `file://`). Everything else works offline.
-- Markdown is rendered in the browser by `vendor/marked.min.js`. It's your own content, so no sanitising step.
+Thanks for reading!
